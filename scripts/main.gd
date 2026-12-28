@@ -27,5 +27,5 @@ func _ready() -> void:
 			elif level[y][x] == "P":
 				var player = player_scene.instantiate()
 				player.position = offset + Vector2(x * PLAYER_SIZE, y * PLAYER_SIZE)
-				player.fall_limit = offset.y + level_height + TILE_SIZE * 3
+				player.fall_limit = offset.y + level_height + TILE_SIZE * 6
 				add_child(player)
