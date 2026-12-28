@@ -1,12 +1,17 @@
 extends Node2D
 
-const TILE_SIZE = 48
+const TILE_SIZE = 48 # Tile size
+const PLAYER_SIZE = 36 # Player size
+
 var tile = preload("res://scenes/tile.tscn")
+var player_scene = preload("res://scenes/player.tscn")
+
 var level := [
 	"........",
-	"........",
+	".P......",
 	"###..###",
 ]
+
 var level_width = level[0].length()
 var level_height = level.size()
 var width = level_width * TILE_SIZE
@@ -20,3 +25,7 @@ func _ready() -> void:
 				var new_tile = tile.instantiate()
 				add_child(new_tile)
 				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+			elif level[y][x] == "P":
+				var player = player_scene.instantiate()
+				add_child(player)
+				player.position = offset + Vector2(x * PLAYER_SIZE, y * PLAYER_SIZE)
