@@ -7,6 +7,11 @@ extends CharacterBody2D
 @export var jump_force := 450.0 # how strong the jump is
 @export var max_jumps := 1
 var jumps_left := 0
+var spawn_point: Vector2
+var fall_limit := 0.0
+
+func _ready() -> void:
+	spawn_point = position
 
 func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta
@@ -20,5 +25,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and jumps_left:
 		velocity.y = -jump_force
 		jumps_left -= 1
+	if position.y > fall_limit:
+		position = spawn_point
 	move_and_slide()
 	

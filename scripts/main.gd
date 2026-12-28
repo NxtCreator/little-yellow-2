@@ -16,7 +16,6 @@ var level_width = level[0].length()
 var level_height = level.size()
 var width = level_width * TILE_SIZE
 var height = level_height * TILE_SIZE
-
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
 	for y in range(level.size()):
@@ -27,5 +26,6 @@ func _ready() -> void:
 				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
 			elif level[y][x] == "P":
 				var player = player_scene.instantiate()
-				add_child(player)
 				player.position = offset + Vector2(x * PLAYER_SIZE, y * PLAYER_SIZE)
+				player.fall_limit = offset.y + level_height + TILE_SIZE * 3
+				add_child(player)
