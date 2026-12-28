@@ -5,6 +5,7 @@ extends CharacterBody2D
 @export var acceleration := 0.3
 @export var friction := 0.1
 @export var jump_force := 450.0 # how strong the jump is
+var jumps_left := 0
 
 func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta
@@ -13,7 +14,10 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		weight = acceleration
 	velocity.x = lerp(velocity.x, direction * speed, weight)
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if is_on_floor():
+		jumps_left = 2
+	if Input.is_action_just_pressed("jump") and jumps_left:
 		velocity.y = -jump_force
+		jumps_left -= 1
 	move_and_slide()
 	
