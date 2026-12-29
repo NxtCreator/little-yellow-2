@@ -7,7 +7,7 @@ var tile = preload("res://scenes/tile.tscn")
 var player_scene = preload("res://scenes/player.tscn")
 
 var level := [
-	"........",
+	"....h...",
 	"..aa.bb.",
 	".P......",
 	"###..###",
@@ -33,9 +33,10 @@ func find_overlap(next_world, pos):
 				return child
 	return null
 
-func spawn_tile(world: String, pos):
+func spawn_tile(world: String, pos: Vector2, is_revealed: bool):
 	var new_tile = tile.instantiate()
 	new_tile.world = world
+	new_tile.revealed = is_revealed
 	add_child(new_tile)
 	new_tile.position = pos
 
@@ -45,11 +46,13 @@ func _ready() -> void:
 		for x in range(level[y].length()):
 			var pos = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
 			if level[y][x] == "#":
-				spawn_tile("both", pos)
+				spawn_tile("both", pos, true)
 			elif level[y][x] == 'a':
-				spawn_tile("a", pos)
+				spawn_tile("a", pos, false)
 			elif level[y][x] == 'b':
-				spawn_tile("b", pos)
+				spawn_tile("b", pos, false)
+			elif level[y][x] == "h":
+				pass
 			elif level[y][x] == "P":
 				player = player_scene.instantiate()
 				player.position = pos
