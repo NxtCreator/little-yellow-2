@@ -25,11 +25,11 @@ func update_world():
 		if child is Tile:
 			child.set_active(child.world == "both" or child.world == current_world)
 
-func find_overlap(next_world):
+func find_overlap(next_world, pos):
 	for child in get_children():
 		if child is Tile:
-			if child.world == next_world and abs(child.position.x - player.position.x) < 41 \
-			and abs(child.position.y - player.position.y) < 41:
+			if (child.world == next_world or child.world == "both") and abs(child.position.x - pos.x) < 41 \
+			and abs(child.position.y - pos.y) < 41:
 				return child
 	return null
 
@@ -59,6 +59,6 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_world"):
-		print(find_overlap("b"))
+		find_overlap("b", player.position)
 		current_world = "b" if current_world == "a" else "a"
 		update_world()
