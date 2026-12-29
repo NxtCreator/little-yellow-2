@@ -28,4 +28,3 @@ func _physics_process(delta: float) -> void:
 	if position.y > fall_limit:
 		position = spawn_point
 	move_and_slide()
-	

@@ -18,11 +18,20 @@ var level_height = level.size()
 var width = level_width * TILE_SIZE
 var height = level_height * TILE_SIZE
 var current_world := "a"
+var player
 
 func update_world():
 	for child in get_children():
 		if child is Tile:
 			child.set_active(child.world == "both" or child.world == current_world)
+
+func find_overlap(next_world):
+	for child in get_children():
+		if child is Tile:
+			if child.world == next_world and abs(child.position.x - player.position.x) < 41 \
+			and abs(child.position.y - player.position.y) < 41:
+				return child
+	return null
 
 func spawn_tile(world: String, pos):
 	var new_tile = tile.instantiate()
@@ -42,13 +51,14 @@ func _ready() -> void:
 			elif level[y][x] == 'b':
 				spawn_tile("b", pos)
 			elif level[y][x] == "P":
-				var player = player_scene.instantiate()
+				player = player_scene.instantiate()
 				player.position = pos
 				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
 	update_world()
-	
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_world"):
+		print(find_overlap("b"))
 		current_world = "b" if current_world == "a" else "a"
 		update_world()
