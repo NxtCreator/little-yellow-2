@@ -59,6 +59,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_world"):
-		find_overlap("b", player.position)
-		current_world = "b" if current_world == "a" else "a"
-		update_world()
+		var next_world = "b" if current_world == "a" else "a"
+		var tile_hit = find_overlap(next_world, player.position)
+		if tile_hit == null:
+			current_world  = next_world
+			update_world()
