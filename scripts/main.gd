@@ -47,3 +47,8 @@ func _ready() -> void:
 				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
 	update_world()
+	
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("switch_world"):
+		current_world = "b" if current_world == "a" else "a"
+		update_world()
