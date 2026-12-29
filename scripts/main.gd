@@ -8,6 +8,7 @@ var player_scene = preload("res://scenes/player.tscn")
 
 var level := [
 	"........",
+	"..aa.bb.",
 	".P......",
 	"###..###",
 ]
@@ -22,10 +23,21 @@ func _ready() -> void:
 		for x in range(level[y].length()):
 			if level[y][x] == "#":
 				var new_tile = tile.instantiate()
+				new_tile.world = "both"
+				add_child(new_tile)
+				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+			elif level[y][x] == 'a':
+				var new_tile = tile.instantiate()
+				new_tile.world = "a"
+				add_child(new_tile)
+				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+			elif level[y][x] == 'b':
+				var new_tile = tile.instantiate()
+				new_tile.world = "b"
 				add_child(new_tile)
 				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
 			elif level[y][x] == "P":
 				var player = player_scene.instantiate()
-				player.position = offset + Vector2(x * PLAYER_SIZE, y * PLAYER_SIZE)
-				player.fall_limit = offset.y + level_height + TILE_SIZE * 6
+				player.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
