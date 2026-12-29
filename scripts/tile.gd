@@ -3,10 +3,12 @@ extends StaticBody2D
 class_name Tile
 
 var world := "both"
+var revealed := true
 
 func set_active(active: bool):
-	visible = active
-	$CollisionShape2D.disabled = !active
+	var shown = active and revealed
+	visible = shown
+	$CollisionShape2D.disabled = !shown
 
 func _ready() -> void:
 	if world == "a":
