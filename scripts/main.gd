@@ -1,5 +1,6 @@
 extends Node2D
 
+@export var reveal_range :=  60
 const TILE_SIZE = 48 # Tile size
 const PLAYER_SIZE = 36 # Player size
 
@@ -9,7 +10,7 @@ var player_scene = preload("res://scenes/player.tscn")
 var level := [
 	"....h...",
 	"..aa.bb.",
-	".P......",
+	".Pb.....",
 	"###..###",
 ]
 
@@ -32,6 +33,14 @@ func find_overlap(next_world, pos):
 			and abs(child.position.y - pos.y) < 41:
 				return child
 	return null
+
+func reveal_nearby():
+	for child in get_children():
+		if child is Tile:
+			if !child.revealed and (child.world == current_world or child.world == "both") and abs(child.position.x - player.position.x) < reveal_range \
+			and abs(child.position.y - player.position.y) < reveal_range:
+				child.revealed = true
+				child.set_active(true)
 
 func spawn_tile(world: String, pos: Vector2, is_revealed: bool):
 	var new_tile = tile.instantiate()
@@ -74,3 +83,4 @@ func _process(_delta: float) -> void:
 				player.velocity.y = 0.0
 				current_world = next_world
 				update_world()
+	reveal_nearby()
