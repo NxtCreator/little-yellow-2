@@ -64,3 +64,10 @@ func _process(_delta: float) -> void:
 		if tile_hit == null:
 			current_world  = next_world
 			update_world()
+		else:
+			var top = Vector2(player.position.x, tile_hit.position.y - 42)
+			if find_overlap(next_world, top) == null:
+				player.position = top
+				player.velocity.y = 0.0
+				current_world = next_world
+				update_world()
