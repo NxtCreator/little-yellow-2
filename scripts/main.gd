@@ -17,6 +17,12 @@ var level_width = level[0].length()
 var level_height = level.size()
 var width = level_width * TILE_SIZE
 var height = level_height * TILE_SIZE
+var current_world := "a"
+
+func update_world():
+	for child in get_children():
+		if child is Tile:
+			child.set_active(child.world == "both" or child.world == current_world)
 
 func spawn_tile(world: String, pos):
 	var new_tile = tile.instantiate()
@@ -40,3 +46,4 @@ func _ready() -> void:
 				player.position = pos
 				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
+	update_world()
