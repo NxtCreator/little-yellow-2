@@ -28,7 +28,7 @@ func update_world():
 func find_overlap(next_world, pos):
 	for child in get_children():
 		if child is Tile:
-			if (child.world == next_world or child.world == "both") and abs(child.position.x - pos.x) < 41 \
+			if (child.world == next_world or child.world == "both") and child.revealed and abs(child.position.x - pos.x) < 41 \
 			and abs(child.position.y - pos.y) < 41:
 				return child
 	return null
@@ -52,7 +52,7 @@ func _ready() -> void:
 			elif level[y][x] == 'b':
 				spawn_tile("b", pos, false)
 			elif level[y][x] == "h":
-				pass
+				spawn_tile("both", pos, false)
 			elif level[y][x] == "P":
 				player = player_scene.instantiate()
 				player.position = pos
