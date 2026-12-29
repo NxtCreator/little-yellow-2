@@ -17,27 +17,26 @@ var level_width = level[0].length()
 var level_height = level.size()
 var width = level_width * TILE_SIZE
 var height = level_height * TILE_SIZE
+
+func spawn_tile(world: String, pos):
+	var new_tile = tile.instantiate()
+	new_tile.world = world
+	add_child(new_tile)
+	new_tile.position = pos
+
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
 	for y in range(level.size()):
 		for x in range(level[y].length()):
+			var pos = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
 			if level[y][x] == "#":
-				var new_tile = tile.instantiate()
-				new_tile.world = "both"
-				add_child(new_tile)
-				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+				spawn_tile("both", pos)
 			elif level[y][x] == 'a':
-				var new_tile = tile.instantiate()
-				new_tile.world = "a"
-				add_child(new_tile)
-				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+				spawn_tile("a", pos)
 			elif level[y][x] == 'b':
-				var new_tile = tile.instantiate()
-				new_tile.world = "b"
-				add_child(new_tile)
-				new_tile.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+				spawn_tile("b", pos)
 			elif level[y][x] == "P":
 				var player = player_scene.instantiate()
-				player.position = offset + Vector2(x * TILE_SIZE, y * TILE_SIZE)
+				player.position = pos
 				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
