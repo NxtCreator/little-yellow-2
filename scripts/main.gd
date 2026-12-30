@@ -59,6 +59,11 @@ func spawn_key(world, pos):
 	add_child(key)
 	key.position = pos
 	keys_left += 1
+	key.collected.connect(_on_key_collected)
+
+func _on_key_collected():
+	keys_left -= 1
+	print(keys_left)
 
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
