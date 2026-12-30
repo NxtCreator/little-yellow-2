@@ -79,7 +79,7 @@ func _on_key_collected():
 func _on_goal_reached() -> void:
 	print("Level complete!")
 	level_index += 1
-	if level_index > levels.size():
+	if level_index >= levels.size():
 		level_index = 0
 	get_tree().reload_current_scene.call_deferred()
 
