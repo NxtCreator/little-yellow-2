@@ -26,7 +26,7 @@ var levels := [
 	],
 ]
 
-var level_index := 0
+static var level_index := 0
 var current_world := "a"
 var player
 var keys_left := 0
@@ -78,6 +78,10 @@ func _on_key_collected():
 
 func _on_goal_reached() -> void:
 	print("Level complete!")
+	level_index += 1
+	if level_index > levels.size():
+		level_index = 0
+	get_tree().reload_current_scene.call_deferred()
 
 func _ready() -> void:
 	var level = levels[level_index]
