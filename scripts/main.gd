@@ -70,6 +70,9 @@ func _on_key_collected():
 		goal.modulate.a = 1.0
 		goal.awake = true
 
+func _on_goal_reached() -> void:
+	print("Level complete!")
+
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
 	for y in range(level.size()):
@@ -90,6 +93,7 @@ func _ready() -> void:
 			elif  level[y][x] == "G":
 				goal = goal_scene.instantiate()
 				add_child(goal)
+				goal.reached.connect(_on_goal_reached)
 				goal.position = pos
 				goal.modulate.a = 0.3
 			elif level[y][x] == "P":
@@ -98,7 +102,7 @@ func _ready() -> void:
 				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
 	update_world()
-	print(keys_left)
+
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_world"):
