@@ -6,11 +6,12 @@ const PLAYER_SIZE = 36 # Player size
 
 var tile = preload("res://scenes/tile.tscn")
 var player_scene = preload("res://scenes/player.tscn")
+var key_scene = preload("res://scenes/key.tscn")
 
 var level := [
-	"....h...",
+	".A....B.",
 	"..aa.bb.",
-	".Pb.....",
+	".P......",
 	"###..###",
 ]
 
@@ -49,6 +50,12 @@ func spawn_tile(world: String, pos: Vector2, is_revealed: bool):
 	add_child(new_tile)
 	new_tile.position = pos
 
+func spawn_key(world, pos):
+	var key = key_scene.instantiate()
+	key.world = world
+	add_child(key)
+	key.position = pos
+
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
 	for y in range(level.size()):
@@ -62,6 +69,10 @@ func _ready() -> void:
 				spawn_tile("b", pos, false)
 			elif level[y][x] == "h":
 				spawn_tile("both", pos, false)
+			elif level[y][x] == "A":
+				spawn_key("a", pos)
+			elif level[y][x] == "B":
+				spawn_key("b", pos)
 			elif level[y][x] == "P":
 				player = player_scene.instantiate()
 				player.position = pos
