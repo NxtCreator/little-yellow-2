@@ -66,7 +66,8 @@ func spawn_key(world, pos):
 
 func _on_key_collected():
 	keys_left -= 1
-	print(keys_left)
+	if keys_left == 0:
+		goal.modulate.a = 1.0
 
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
