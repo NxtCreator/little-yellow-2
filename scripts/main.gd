@@ -68,6 +68,7 @@ func _on_key_collected():
 	keys_left -= 1
 	if keys_left == 0:
 		goal.modulate.a = 1.0
+		goal.awake = true
 
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
