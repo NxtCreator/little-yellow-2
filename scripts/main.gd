@@ -26,6 +26,8 @@ func update_world():
 	for child in get_children():
 		if child is Tile:
 			child.set_active(child.world == "both" or child.world == current_world)
+		if child is Key:
+			child.set_active(child.world == "both" or child.world ==current_world)
 
 func find_overlap(next_world, pos):
 	for child in get_children():
