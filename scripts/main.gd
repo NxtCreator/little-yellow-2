@@ -21,6 +21,7 @@ var width = level_width * TILE_SIZE
 var height = level_height * TILE_SIZE
 var current_world := "a"
 var player
+var keys_left := 0
 
 func update_world():
 	for child in get_children():
@@ -57,6 +58,7 @@ func spawn_key(world, pos):
 	key.world = world
 	add_child(key)
 	key.position = pos
+	keys_left += 1
 
 func _ready() -> void:
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
@@ -81,6 +83,7 @@ func _ready() -> void:
 				player.fall_limit = offset.y + height + TILE_SIZE * 3
 				add_child(player)
 	update_world()
+	print(keys_left)
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("switch_world"):
