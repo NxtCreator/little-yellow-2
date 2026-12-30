@@ -7,8 +7,10 @@ const PLAYER_SIZE = 36 # Player size
 var tile = preload("res://scenes/tile.tscn")
 var player_scene = preload("res://scenes/player.tscn")
 var key_scene = preload("res://scenes/key.tscn")
+var goal_scene = preload("res://scenes/goal.tscn")
 
 var level := [
+	"...G....",
 	".A....B.",
 	"..aa.bb.",
 	".PB....",
@@ -22,6 +24,7 @@ var height = level_height * TILE_SIZE
 var current_world := "a"
 var player
 var keys_left := 0
+var goal
 
 func update_world():
 	for child in get_children():
@@ -82,6 +85,11 @@ func _ready() -> void:
 				spawn_key("a", pos)
 			elif level[y][x] == "B":
 				spawn_key("b", pos)
+			elif  level[y][x] == "G":
+				goal = goal_scene.instantiate()
+				add_child(goal)
+				goal.position = pos
+				goal.modulate.a = 0.3
 			elif level[y][x] == "P":
 				player = player_scene.instantiate()
 				player.position = pos
