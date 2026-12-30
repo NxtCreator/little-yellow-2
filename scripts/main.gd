@@ -9,18 +9,24 @@ var player_scene = preload("res://scenes/player.tscn")
 var key_scene = preload("res://scenes/key.tscn")
 var goal_scene = preload("res://scenes/goal.tscn")
 
-var level := [
-	"...G....",
-	".A....B.",
-	"..aa.bb.",
-	".PB....",
-	"###..###",
+var levels := [
+	[ # level 0
+		"...G....",
+		".A....B.",
+		"..aa.bb.",
+		".PB....",
+		"###..###",
+	],
+	[ # level 1
+		"...G....",
+		"......B.",
+		"..aa.bb.",
+		".P......",
+		"##...###",
+	],
 ]
 
-var level_width = level[0].length()
-var level_height = level.size()
-var width = level_width * TILE_SIZE
-var height = level_height * TILE_SIZE
+var level_index := 0
 var current_world := "a"
 var player
 var keys_left := 0
@@ -74,6 +80,11 @@ func _on_goal_reached() -> void:
 	print("Level complete!")
 
 func _ready() -> void:
+	var level = levels[level_index]
+	var level_width = level[0].length()
+	var level_height = level.size()
+	var width = level_width * TILE_SIZE
+	var height = level_height * TILE_SIZE
 	var offset = (get_viewport_rect().size - Vector2(width, height)) / 2 + Vector2(TILE_SIZE, TILE_SIZE) / 2
 	for y in range(level.size()):
 		for x in range(level[y].length()):
