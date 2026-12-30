@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+class_name Player
+
 @export var gravity := 1000.0
 @export var speed := 250.0
 @export var acceleration := 0.3

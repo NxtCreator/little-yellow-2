@@ -14,3 +14,5 @@ polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399992777]
 shape = SubResource("RectangleShape2D_ndie3")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

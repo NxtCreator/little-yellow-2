@@ -11,7 +11,7 @@ var key_scene = preload("res://scenes/key.tscn")
 var level := [
 	".A....B.",
 	"..aa.bb.",
-	".P......",
+	".PB....",
 	"###..###",
 ]
 
