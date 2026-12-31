@@ -10,12 +10,14 @@ var key_scene = preload("res://scenes/key.tscn")
 var goal_scene = preload("res://scenes/goal.tscn")
 
 var levels := [
-	[ # level 0
-		"........",
-		".A.Y..B.",
-		"..aa.bb.",
-		".PB....",
-		"###..###",
+	[
+		"....................",
+		"....................",
+		 " ....................",
+		"P....K..........G...",
+		"#..#####bbbbbb####..",
+		"....................",
+		"...................."
 	],
 	[
 		"....................",
@@ -116,6 +118,8 @@ func _ready() -> void:
 				spawn_tile("b", pos, false)
 			elif level[y][x] == "h":
 				spawn_tile("both", pos, false)
+			elif level[y][x] == "K":
+				spawn_key("both", pos)
 			elif level[y][x] == "A":
 				spawn_key("a", pos)
 			elif level[y][x] == "B":
