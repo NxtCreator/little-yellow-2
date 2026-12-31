@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b6g70v1xapj8m"]
 
 [ext_resource type="Script" uid="uid://bnjwra4tndmcw" path="res://scripts/goal.gd" id="1_jbojv"]
+[ext_resource type="Texture2D" uid="uid://ckl54gn48gclh" path="res://goal_36x36.png" id="2_sx1j4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xl315"]
 size = Vector2(36, 36)
@@ -9,8 +10,8 @@ size = Vector2(36, 36)
 script = ExtResource("1_jbojv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=42901779]
+texture_filter = 2
 shape = SubResource("RectangleShape2D_xl315")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1641064995]
-color = Color(1, 1, 0.09803922, 1)
-polygon = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1931937961]
+texture = ExtResource("2_sx1j4")

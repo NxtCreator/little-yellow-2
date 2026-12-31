@@ -13,7 +13,6 @@ color = Color(1, 0.9254902, 0.039215688, 1)
 polygon = PackedVector2Array(0, -14, 10, 0, 0, 14, -10, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399992777]
-visible = false
 shape = SubResource("RectangleShape2D_ndie3")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
