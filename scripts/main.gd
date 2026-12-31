@@ -37,7 +37,9 @@ func update_world():
 		if child is Tile:
 			child.set_active(child.world == "both" or child.world == current_world)
 		if child is Key:
-			child.set_active(child.world == "both" or child.world ==current_world)
+			child.set_active(child.world == "both" or child.world == current_world)
+		#if child is Goal:
+		#	child.set_active(child.world == "both" or child.world == current_world)
 
 func find_overlap(next_world, pos):
 	for child in get_children():
@@ -73,8 +75,7 @@ func spawn_key(world, pos):
 func _on_key_collected():
 	keys_left -= 1
 	if keys_left == 0:
-		goal.modulate.a = 1.0
-		goal.awake = true
+		goal.wake_up()
 
 func _on_goal_reached() -> void:
 	print("Level complete!")
@@ -110,7 +111,6 @@ func _ready() -> void:
 				add_child(goal)
 				goal.reached.connect(_on_goal_reached)
 				goal.position = pos
-				goal.modulate.a = 0.3
 			elif level[y][x] == "P":
 				player = player_scene.instantiate()
 				player.position = pos

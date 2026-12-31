@@ -2,6 +2,8 @@ extends Area2D
 
 @export var spin_speed := 2.0
 var awake := false
+var world := "both"
+var is_active := true
 signal reached
 
 func _process(delta: float) -> void:
@@ -10,7 +12,22 @@ func _process(delta: float) -> void:
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
+	update_look()
+
+func update_look():
+	if awake and is_active:
+		modulate.a = 1.0
+	else:
+		modulate.a = 0.3
+
+func wake_up():
+	awake = true
+	update_look()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player and awake:
+	if body is Player and awake and is_active:
 		reached.emit()
+
+func set_active(active: bool):
+	modulate.a = 1.0 if active else 0.3
+	is_active = active
