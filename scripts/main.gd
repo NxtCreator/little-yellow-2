@@ -12,7 +12,7 @@ var goal_scene = preload("res://scenes/goal.tscn")
 var levels := [
 	[ # level 0
 		"........",
-		".A.G..B.",
+		".A.Y..B.",
 		"..aa.bb.",
 		".PB....",
 		"###..###",
@@ -83,6 +83,13 @@ func _on_goal_reached() -> void:
 		level_index = 0
 	get_tree().reload_current_scene.call_deferred()
 
+func spawn_goal(world: String, pos):
+	goal = goal_scene.instantiate()
+	goal.world = world
+	add_child(goal)
+	goal.reached.connect(_on_goal_reached)
+	goal.position = pos
+
 func _ready() -> void:
 	var level = levels[level_index]
 	var level_width = level[0].length()
@@ -105,11 +112,12 @@ func _ready() -> void:
 				spawn_key("a", pos)
 			elif level[y][x] == "B":
 				spawn_key("b", pos)
-			elif  level[y][x] == "G":
-				goal = goal_scene.instantiate()
-				add_child(goal)
-				goal.reached.connect(_on_goal_reached)
-				goal.position = pos
+			elif level[y][x] == "G":
+				spawn_goal("both", pos)
+			elif level[y][x] == "X":
+				spawn_goal("a", pos)
+			elif level[y][x] == "Y":
+				spawn_goal("b", pos)
 			elif level[y][x] == "P":
 				player = player_scene.instantiate()
 				player.position = pos

@@ -2,7 +2,7 @@ extends Area2D
 
 @export var spin_speed := 2.0
 var awake := false
-var world := "b"
+var world := "both"
 var is_active := true
 signal reached
 
