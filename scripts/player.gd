@@ -12,12 +12,20 @@ var jumps_left := 0
 var spawn_point: Vector2
 var fall_limit := 0.0
 
+var litte_yellow_left = preload("res://little_yellow_left_36x36.png")
+var little_yellow_right = preload("res://little_yellow_right_36x36.png")
+
 func _ready() -> void:
 	spawn_point = position
 
 func _physics_process(delta: float) -> void:
 	velocity.y += gravity * delta
 	var direction = Input.get_axis("move_left", "move_right")
+	if direction > 0:
+		$Sprite2D.texture = little_yellow_right
+	elif direction < 0:
+		$Sprite2D.texture = litte_yellow_left
+
 	var weight = friction
 	if direction:
 		weight = acceleration
