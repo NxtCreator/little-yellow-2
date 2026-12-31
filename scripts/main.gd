@@ -13,11 +13,12 @@ var levels := [
 	[
 		"....................",
 		"....................",
-		 " ....................",
-		"P....K..........G...",
-		"#..#####bbbbbb####..",
 		"....................",
-		"...................."
+		".............G......",
+		"..K..2bbbbb..##.....",
+		"..#..11.............",
+		"P...................",
+		"#..................."
 	],
 	[
 		"....................",
@@ -118,6 +119,10 @@ func _ready() -> void:
 				spawn_tile("b", pos, false)
 			elif level[y][x] == "h":
 				spawn_tile("both", pos, false)
+			elif level[y][x] == "1":
+				spawn_tile("a", pos, true)
+			elif level[y][x] == "2":
+				spawn_tile("b", pos, true)
 			elif level[y][x] == "K":
 				spawn_key("both", pos)
 			elif level[y][x] == "A":
