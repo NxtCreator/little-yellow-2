@@ -2,7 +2,7 @@ extends Area2D
 
 @export var spin_speed := 2.0
 var awake := false
-var world := "both"
+var world := "b"
 var is_active := true
 signal reached
 
@@ -29,5 +29,5 @@ func _on_body_entered(body: Node2D) -> void:
 		reached.emit()
 
 func set_active(active: bool):
-	modulate.a = 1.0 if active else 0.3
 	is_active = active
+	update_look()

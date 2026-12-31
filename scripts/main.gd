@@ -38,8 +38,7 @@ func update_world():
 			child.set_active(child.world == "both" or child.world == current_world)
 		if child is Key:
 			child.set_active(child.world == "both" or child.world == current_world)
-		#if child is Goal:
-		#	child.set_active(child.world == "both" or child.world == current_world)
+	goal.set_active(goal.world == "both" or goal.world == current_world)
 
 func find_overlap(next_world, pos):
 	for child in get_children():
