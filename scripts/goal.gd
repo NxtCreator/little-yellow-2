@@ -19,6 +19,8 @@ func update_look():
 		modulate.a = 1.0
 	else:
 		modulate.a = 0.3
+	for body in get_overlapping_bodies():
+		_on_body_entered(body)
 
 func wake_up():
 	awake = true
@@ -27,6 +29,7 @@ func wake_up():
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player and awake and is_active:
 		reached.emit()
+
 
 func set_active(active: bool):
 	is_active = active

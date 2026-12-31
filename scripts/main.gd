@@ -11,8 +11,8 @@ var goal_scene = preload("res://scenes/goal.tscn")
 
 var levels := [
 	[ # level 0
-		"...G....",
-		".A....B.",
+		"........",
+		".A.G..B.",
 		"..aa.bb.",
 		".PB....",
 		"###..###",
