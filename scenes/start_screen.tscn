@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://clrbw1vf475ts"]
 
 [ext_resource type="Script" uid="uid://bfl5ojtfjtwm8" path="res://scripts/start_screen.gd" id="1_tx5wa"]
+[ext_resource type="Texture2D" uid="uid://ckl54gn48gclh" path="res://goal_36x36.png" id="2_o7i0r"]
+[ext_resource type="Texture2D" uid="uid://djttj0tfp7cwh" path="res://little_yellow_right_36x36.png" id="3_he1sj"]
 
 [node name="StartScreen" type="Control" unique_id=1546667489]
 layout_mode = 3
@@ -65,3 +67,95 @@ theme_override_font_sizes/font_size = 18
 text = "🡠🡢 move • Space jump • Shift switch worlds
 "
 horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=874657099]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 234.0
+offset_top = 350.0
+offset_right = 282.0
+offset_bottom = 398.0
+color = Color(0.7058824, 0.29411766, 0.40784314, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1286669650]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 282.0
+offset_top = 350.0
+offset_right = 330.0
+offset_bottom = 398.0
+color = Color(0.7058824, 0.29411766, 0.40784314, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1209265827]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 330.0
+offset_top = 350.0
+offset_right = 378.0
+offset_bottom = 398.0
+color = Color(0.7058824, 0.29411766, 0.40784314, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=81788840]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 418.0
+offset_top = 350.0
+offset_right = 466.0
+offset_bottom = 398.0
+color = Color(0.7058824, 0.29411766, 0.40784314, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=669028275]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 690.0
+offset_top = 350.0
+offset_right = 738.0
+offset_bottom = 398.0
+color = Color(0.5176471, 0.40784314, 0.7372549, 1)
+
+[node name="ColorRect6" type="ColorRect" parent="." unique_id=2007677257]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 764.0
+offset_top = 321.0
+offset_right = 812.0
+offset_bottom = 369.0
+color = Color(0.5176471, 0.40784314, 0.7372549, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="." unique_id=428211976]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 812.0
+offset_top = 321.0
+offset_right = 860.0
+offset_bottom = 369.0
+color = Color(0.5176471, 0.40784314, 0.7372549, 1)
+
+[node name="ColorRect8" type="ColorRect" parent="." unique_id=938221663]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 0
+offset_left = 860.0
+offset_top = 321.0
+offset_right = 908.0
+offset_bottom = 369.0
+color = Color(0.5176471, 0.40784314, 0.7372549, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=320005537]
+texture_filter = 1
+position = Vector2(842, 282)
+rotation = 0.56984746
+texture = ExtResource("2_o7i0r")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1905119765]
+position = Vector2(443, 318)
+color = Color(0.49803922, 0.90588236, 1, 1)
+polygon = PackedVector2Array(0, -14, 10, 0, 0, 14, -10, 0)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=2070727437]
+position = Vector2(713, 311)
+color = Color(0.26666668, 0.3254902, 0.34509805, 1)
+polygon = PackedVector2Array(0, -14, 10, 0, 0, 14, -10, 0)
+
+[node name="LittleYellow" type="Sprite2D" parent="." unique_id=1823796339]
+position = Vector2(306, 332)
+texture = ExtResource("3_he1sj")
