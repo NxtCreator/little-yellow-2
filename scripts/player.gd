@@ -12,8 +12,8 @@ var jumps_left := 0
 var spawn_point: Vector2
 var fall_limit := 0.0
 
-var litte_yellow_left = preload("res://little_yellow_left_36x36.png")
-var little_yellow_right = preload("res://little_yellow_right_36x36.png")
+var litte_yellow_left = preload("res://assets/little_yellow_left_36x36.png")
+var little_yellow_right = preload("res://assets/little_yellow_right_36x36.png")
 
 func _ready() -> void:
 	spawn_point = position
