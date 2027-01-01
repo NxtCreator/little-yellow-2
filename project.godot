@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="little-yellow-2"
-run/main_scene="uid://ds1w77s01rb6y"
+run/main_scene="uid://clrbw1vf475ts"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
