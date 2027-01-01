@@ -15,3 +15,5 @@ func _ready() -> void:
 		$Polygon2D.color = Color("#b44b68")
 	elif world == "b":
 		$Polygon2D.color = Color("#8468bc")
+	else:
+		$Polygon2D.color = Color("#9aa3b5")
