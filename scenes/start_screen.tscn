@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://clrbw1vf475ts"]
+
+[node name="StartScreen" type="Control" unique_id=1546667489]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SkyA" type="ColorRect" parent="." unique_id=229969228]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_vertical = 2
+color = Color(0.0627451, 0.10980392, 0.1882353, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="SkyB" type="ColorRect" parent="." unique_id=576196540]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+color = Color(0.16862746, 0.078431375, 0.0627451, 1)
