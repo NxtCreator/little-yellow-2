@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b6g70v1xapj8m"]
 
 [ext_resource type="Script" uid="uid://bnjwra4tndmcw" path="res://scripts/goal.gd" id="1_jbojv"]
-[ext_resource type="Texture2D" uid="uid://ckl54gn48gclh" path="res://goal_36x36.png" id="2_sx1j4"]
+[ext_resource type="Texture2D" uid="uid://ckl54gn48gclh" path="res://assets/goal_36x36.png" id="2_sx1j4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xl315"]
 size = Vector2(36, 36)

@@ -10,6 +10,7 @@ script = ExtResource("1_yk2u2")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1513535291]
 color = Color(1, 0.9254902, 0.039215688, 1)
+antialiased = true
 polygon = PackedVector2Array(0, -14, 10, 0, 0, 14, -10, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=399992777]

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://clrbw1vf475ts"]
 
 [ext_resource type="Script" uid="uid://bfl5ojtfjtwm8" path="res://scripts/start_screen.gd" id="1_tx5wa"]
-[ext_resource type="Texture2D" uid="uid://ckl54gn48gclh" path="res://goal_36x36.png" id="2_o7i0r"]
-[ext_resource type="Texture2D" uid="uid://djttj0tfp7cwh" path="res://little_yellow_right_36x36.png" id="3_he1sj"]
+[ext_resource type="Texture2D" uid="uid://lufnf8lyxigm" path="res://assets/goal_40x40.png" id="2_he1sj"]
+[ext_resource type="Texture2D" uid="uid://djttj0tfp7cwh" path="res://assets/little_yellow_right_36x36.png" id="3_r2jwc"]
 
 [node name="StartScreen" type="Control" unique_id=1546667489]
 layout_mode = 3
@@ -140,22 +140,24 @@ offset_right = 908.0
 offset_bottom = 369.0
 color = Color(0.5176471, 0.40784314, 0.7372549, 1)
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=320005537]
+[node name="Goal" type="Sprite2D" parent="." unique_id=320005537]
 texture_filter = 1
 position = Vector2(842, 282)
 rotation = 0.56984746
-texture = ExtResource("2_o7i0r")
+texture = ExtResource("2_he1sj")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1905119765]
 position = Vector2(443, 318)
 color = Color(0.49803922, 0.90588236, 1, 1)
+antialiased = true
 polygon = PackedVector2Array(0, -14, 10, 0, 0, 14, -10, 0)
 
 [node name="Polygon2D2" type="Polygon2D" parent="." unique_id=2070727437]
 position = Vector2(713, 311)
 color = Color(0.26666668, 0.3254902, 0.34509805, 1)
+antialiased = true
 polygon = PackedVector2Array(0, -14, 10, 0, 0, 14, -10, 0)
 
 [node name="LittleYellow" type="Sprite2D" parent="." unique_id=1823796339]
 position = Vector2(306, 332)
-texture = ExtResource("3_he1sj")
+texture = ExtResource("3_r2jwc")
