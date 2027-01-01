@@ -64,7 +64,7 @@ offset_bottom = 615.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.6901961, 0.6901961, 0.6901961, 1)
 theme_override_font_sizes/font_size = 18
-text = "🡠🡢 move • Space jump • Shift switch worlds
+text = "🡠🡢 move • Space jump • Shift switch worlds • R restart
 "
 horizontal_alignment = 1
 
