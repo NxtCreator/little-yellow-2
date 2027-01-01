@@ -1,17 +1,15 @@
 [gd_scene format=3 uid="uid://cuk37gmnyykyj"]
 
-[ext_resource type="Script" uid="uid://bfl5ojtfjtwm8" path="res://scripts/start_screen.gd" id="1_jc7ji"]
 [ext_resource type="Texture2D" uid="uid://lufnf8lyxigm" path="res://assets/goal_40x40.png" id="2_87vmq"]
 [ext_resource type="Texture2D" uid="uid://djttj0tfp7cwh" path="res://assets/little_yellow_right_36x36.png" id="3_g44xs"]
 
-[node name="StartScreen" type="Control" unique_id=1546667489]
+[node name="EndScreen" type="Control" unique_id=1546667489]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_jc7ji")
 
 [node name="SkyA" type="ColorRect" parent="." unique_id=229969228]
 layout_mode = 1

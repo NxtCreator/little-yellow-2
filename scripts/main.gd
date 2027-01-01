@@ -94,7 +94,9 @@ func _on_goal_reached() -> void:
 	level_index += 1
 	if level_index >= levels.size():
 		level_index = 0
-	get_tree().reload_current_scene.call_deferred()
+		get_tree().change_scene_to_file.call_deferred("res://scenes/end_screen.tscn")
+	else:
+		get_tree().reload_current_scene.call_deferred()
 
 func spawn_goal(world: String, pos):
 	goal = goal_scene.instantiate()
